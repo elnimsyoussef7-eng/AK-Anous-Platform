@@ -431,6 +431,8 @@
 
     <!-- Firebase Imports and Setup (NOW DISABLED FOR LOCAL USE) -->
     <script type="module">
+        import { determineModuleTwo } from './utils.mjs';
+        window.determineModuleTwo = determineModuleTwo;
         // TEMPORARILY DISABLE FIREBASE FOR LOCAL FILE EXECUTION
         
         // Mock DB and Auth objects
@@ -2397,15 +2399,6 @@
             }
         }
 
-        /** Simplistic Adaptive Algorithm */
-        function determineModuleTwo(percentage) {
-            const threshold = 60;
-            if (percentage >= threshold) {
-                return 'M2H'; // Hard Module 2
-            } else {
-                return 'M2E'; // Easy Module 2
-            }
-        }
 
         // --- Initialization ---
 
